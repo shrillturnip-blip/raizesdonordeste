@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 200" width="350" height="200">
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#000000" flood-opacity="0.85"/>
+    </filter>
+    <style>
+      /* Hanalei Fill simula recortes poligonais grossos e irregulares (woodcut), idêntico à técnica rústica da faca na xilogravura nordestina */
+      @import url('https://fonts.googleapis.com/css2?family=Hanalei+Fill&amp;display=swap');
+      
+      .line1 {
+        font-family: 'Hanalei Fill', cursive;
+        font-size: 72px;
+        fill: #ffffff; /* Branco puro */
+        letter-spacing: 1px;
+        filter: url(#shadow);
+      }
+      .line2 {
+        font-family: 'Hanalei Fill', cursive;
+        font-size: 38px;
+        fill: #ffd700; /* Amarelo ouro brilhante */
+        letter-spacing: 0px;
+        filter: url(#shadow);
+      }
+    </style>
+  </defs>
+  <!-- Texto alinhado ao centro com sombra projetada forte -->
+  <text x="50%" y="45%" dominant-baseline="middle" text-anchor="middle" class="line1">RAÍZES</text>
+  <text x="50%" y="80%" dominant-baseline="middle" text-anchor="middle" class="line2">DO NORDESTE</text>
+</svg>
