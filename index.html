@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raízes do Nordeste - Entrar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Inter:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- Tela de lgpd -->
+    <div class="sobreposicao-modal-lgpd" id="banner-lgpd">
+        <div class="conteudo-modal-lgpd">
+            <h3>Privacidade e Segurança (LGPD)</h3>
+            <p>
+                <p>Utilizamos cookies e dados de navegação para aprimorar sua experiência. Saiba mais em nossa <a
+                    href="https://www.gov.br/esporte/pt-br/acesso-a-informacao/lgpd" target="_blank">Política de Privacidade</a>.</p>
+                Seus dados (CPF ou Telefone) serão usados exclusivamente para a identificação do pedido e acúmulo de
+                pontos de fidelidade.
+            </p>
+            <button class="btn-brilho" id="btn-aceitar-lgpd">Entendi e Concordo</button>
+        </div>
+    </div>
+
+    <div class="container-principal">
+        <div class="container-login">
+            <!-- Card principal com glass effect-->
+            <div class="cartao-login-vidro">
+                <div class="cabecalho-marca">
+                    <img src="assets/img/logo_texto.svg" alt="Logo Raízes do Nordeste" class="logo">
+                    <h1>Bem-vindo(a)</h1>
+                    <p>Sabor nordestino a um clique de distância.</p>
+                </div>
+
+                <form id="form-login">
+                    <div class="container-input">
+                        <input type="tel" id="id-usuario" class="input-moderno" placeholder=" " inputmode="numeric" required>
+                        <label for="id-usuario" class="rotulo-flutuante">CPF ou Telefone</label>
+                        <!-- Considerando que ambas as coisas tem 11 digitos, colocar esse limitador -->
+                    </div>
+
+                    <!-- Checkbox com o "Lembrar-me" -->
+                    <div class="container-opcoes">
+                        <label class="checkbox-adaptativo">
+                            <input type="checkbox" id="lembrar-mim">
+                            <span class="caixa-controle"></span>
+                            <span class="label-text">Lembrar meus dados</span>
+                        </label>
+                    </div>
+
+                    <!-- Botao de acesso -->
+                    <button type="submit" class="btn-brilho">Acessar Plataforma</button>
+
+                    <div style="text-align: center; margin-top: 1.2rem;">
+                        <a href="#" id="link-cadastro"
+                            style="color: var(--cor-realce); text-decoration: none; font-size: 0.95rem; transition: opacity 0.2s;">Não
+                            possui conta? <b>Cadastre-se</b></a>
+                    </div>
+                </form>
+
+                <!-- Form de Cadastro (Oculto por default) -->
+                <form id="form-cadastro" style="display: none;">
+                    <p style="color: var(--texto-suave); margin-bottom: 1.5rem; text-align: center;">Parece que você é
+                        novo por aqui! Como podemos te chamar?</p>
+                    <div class="container-input">
+                        <input type="text" id="nome-cadastro" class="input-moderno" placeholder=" " required>
+                        <label for="nome-cadastro" class="rotulo-flutuante">Seu Nome / Apelido</label>
+                    </div>
+                    <button type="submit" class="btn-brilho">Concluir Cadastro</button>
+                    <button type="button" id="btn-voltar-login" class="btn-brilho"
+                        style="background: transparent; color: var(--cor-realce); box-shadow: none; border: 1px solid var(--cor-realce); margin-top: 1rem;">Voltar
+                        ao Login</button>
+                </form>
+
+                <div class="divisor">
+                    <span>ou acesse com</span>
+                </div>
+
+                <!-- Botao google/gmail -->
+                <div class="social-login">
+                    <button class="btn-google">
+                        <img src="https://cdn-icons-png.flaticon.com/512/300/300221.png" alt="Google">
+                        Google
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Secreto -->
+    <button id="btn-secreto-kds"
+        style="position: fixed; bottom: 10px; left: 10px; width: 30px; height: 30px; background: rgba(255,255,255,0.05); border-radius: 5px; border: none; cursor: pointer; z-index: 9999; color: rgba(255,255,255,0.3); font-size: 14px; display: flex; align-items: center; justify-content: center;"
+        title="Acesso Restrito">⚙</button>
+
+    <script src="js/ui-alerts.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>

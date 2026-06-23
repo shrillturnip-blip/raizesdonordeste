@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raízes do Nordeste - Painel Gerencial</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .painel-admin-container {
+            width: calc(100% - 2rem);
+            max-width: 1000px;
+            margin: 1rem auto;
+            padding: 1.5rem;
+            box-sizing: border-box;
+            background: rgba(45, 20, 5, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 16px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--transparencia-borda);
+        }
+
+        @media (min-width: 768px) {
+            .painel-admin-container {
+                margin: 2rem auto;
+                padding: 2rem;
+            }
+        }
+
+        .header-admin {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+            color: var(--texto-principal);
+        }
+
+        @media (min-width: 768px) {
+            .header-admin {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 2rem;
+            }
+        }
+
+        .header-admin-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            width: 100%;
+        }
+
+        @media (min-width: 768px) {
+            .header-admin-actions {
+                flex-direction: row;
+                width: auto;
+                align-items: center;
+            }
+        }
+
+        .tabela-wrapper {
+            width: 100%;
+            border-radius: 12px;
+            border: 1px solid var(--transparencia-borda);
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .tabela-cardapio {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .tabela-cardapio th,
+        .tabela-cardapio td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--transparencia-borda);
+        }
+
+        .tabela-cardapio th {
+            background: rgba(0, 0, 0, 0.2);
+            font-family: 'Outfit', sans-serif;
+            color: var(--cor-realce);
+        }
+
+        .tabela-cardapio td {
+            color: var(--texto-principal);
+        }
+
+        .tabela-cardapio tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Estrutura de Cards para Mobile (Tabela desconstruida) */
+        @media (max-width: 767px) {
+
+            .tabela-cardapio,
+            .tabela-cardapio tbody,
+            .tabela-cardapio tr,
+            .tabela-cardapio td {
+                display: block;
+                width: 100%;
+                box-sizing: border-box;
+            }
+
+            .tabela-cardapio thead {
+                display: none;
+            }
+
+            .tabela-cardapio tr {
+                margin-bottom: 1rem;
+                background: rgba(0, 0, 0, 0.2);
+                border-radius: 8px;
+                padding: 1rem;
+                border-bottom: 1px solid var(--transparencia-borda);
+            }
+
+            .tabela-cardapio td {
+                text-align: right;
+                padding: 0.5rem 0;
+                border: none;
+                position: relative;
+                min-height: 24px;
+            }
+
+            .tabela-cardapio td::before {
+                content: attr(data-label);
+                position: absolute;
+                left: 0;
+                top: 0.5rem;
+                width: 45%;
+                padding-right: 10px;
+                white-space: nowrap;
+                text-align: left;
+                font-weight: bold;
+                color: var(--cor-realce);
+            }
+
+            /*  */
+            .tabela-cardapio td[data-label='Ações'] {
+                display: flex;
+                justify-content: flex-end;
+                gap: 0.5rem;
+            }
+
+            .tabela-cardapio td[data-label='Ações']::before {
+                position: static;
+                width: auto;
+                flex: 1;
+            }
+
+            .acao-admin {
+                margin-right: 0 !important;
+            }
+        }
+
+        .acao-admin {
+            background: transparent;
+            border: 1px solid var(--cor-realce);
+            color: var(--cor-realce);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 600;
+        }
+
+        .acao-admin:hover {
+            background: var(--cor-realce);
+            color: var(--fundo-app);
+        }
+
+        .acao-remover {
+            border-color: var(--danger);
+            color: var(--danger);
+        }
+
+        .acao-remover:hover {
+            background: var(--danger);
+            color: #fff;
+        }
+
+        .form-novo-prato {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            border: 1px solid var(--transparencia-borda);
+            box-sizing: border-box;
+            width: 100%;
+        }
+
+        .grid-form {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            align-items: end;
+        }
+
+        .btn-responsivo {
+            width: 100%;
+            padding: 0.8rem 1.5rem;
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        .modal-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .modal-actions button {
+            width: 100%;
+            padding: 0.8rem 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .grid-form {
+                grid-template-columns: 1fr 1fr 1fr auto;
+            }
+
+            .btn-responsivo {
+                width: auto;
+            }
+
+            .modal-actions {
+                flex-direction: row;
+                justify-content: flex-end;
+            }
+
+            .modal-actions button {
+                width: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="painel-admin-container">
+        <div class="header-admin">
+            <div>
+                <h1 style="color: var(--cor-realce); margin-bottom: 0.5rem;">Gestão de Cardápio</h1>
+                <p>Ambiente ilustrativo de edição de pratos e preços.</p>
+            </div>
+            <div class="header-admin-actions">
+                <div class="container-input" style="margin: 0; flex: 1;">
+                    <select id="seletor-filial" class="input-moderno"
+                        style="padding: 0.8rem; background: rgba(0,0,0,0.5); color: var(--texto-principal); border-color: var(--transparencia-borda); width: 100%;">
+                        <option value="centro">📍 Unidade Centro</option>
+                        <option value="shopping">📍 Unidade Shopping</option>
+                        <option value="litoral">📍 Unidade Litoral</option>
+                    </select>
+                </div>
+                <!-- O botão de sair foi movido para o rodapé no html -->
+                <div class="btn-sair-desktop-only">
+                    <!-- Usaremos CSS para mostrar/esconder se necessário, mas vou só mover ele para baixo -->
+                </div>
+            </div>
+        </div>
+
+        <div class="form-novo-prato">
+            <h3 style="margin-bottom: 1rem; color: var(--texto-principal);">Adicionar Novo Prato</h3>
+            <form id="form-add-prato" class="grid-form">
+                <div class="container-input" style="margin: 0;">
+                    <input type="text" id="add-nome" class="input-moderno" placeholder=" " required>
+                    <label for="add-nome" class="rotulo-flutuante">Nome do Prato</label>
+                </div>
+                <div class="container-input" style="margin: 0;">
+                    <input type="text" id="add-categoria" class="input-moderno" placeholder=" " required>
+                    <label for="add-categoria" class="rotulo-flutuante">Categoria</label>
+                </div>
+                <div class="container-input" style="margin: 0;">
+                    <input type="number" step="5" id="add-preco" class="input-moderno" placeholder=" " required>
+                    <label for="add-preco" class="rotulo-flutuante">Preço (R$)</label>
+                </div>
+                <button type="submit" class="btn-brilho btn-responsivo">Adicionar</button>
+            </form>
+        </div>
+
+        <div class="tabela-wrapper">
+            <table class="tabela-cardapio">
+                <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th>Categoria</th>
+                        <th>Preço (R$)</th>
+                        <th style="text-align: center;">Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="lista-pratos-admin">
+
+                </tbody>
+            </table>
+        </div>
+
+        <div style="margin-top: 2rem; display: flex; justify-content: center;">
+            <button class="btn-brilho btn-responsivo" style="max-width: 400px; padding: 1rem;"
+                onclick="window.location.href='index.html'">Sair do Painel</button>
+        </div>
+    </div>
+
+    <!-- Modal Nativo para Editar Preço -->
+    <div class="sobreposicao-modal-lgpd" id="modal-editar-preco"
+        style="display: none; align-items: center; justify-content: center; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 9999;">
+        <div class="conteudo-modal-lgpd"
+            style="max-width: 400px; width: 90%; background: rgba(45, 20, 5, 0.95); padding: 2rem; border-radius: 16px; border: 1px solid var(--transparencia-borda);">
+            <h3 style="color: var(--cor-realce); margin-bottom: 1rem;">Editar Preço</h3>
+            <p id="texto-edit-prato" style="color: var(--texto-principal); margin-bottom: 1.5rem;">Novo preço:</p>
+
+            <div class="container-input" style="margin-bottom: 2rem;">
+                <input type="number" step="5" id="input-novo-preco" class="input-moderno" placeholder=" ">
+                <label for="input-novo-preco" class="rotulo-flutuante">Preço (R$)</label>
+            </div>
+
+            <div class="modal-actions">
+                <button class="btn-brilho" id="btn-cancelar-edit"
+                    style="background: transparent; color: var(--cor-realce); box-shadow: none; border: 1px solid var(--cor-realce);">Cancelar</button>
+                <button class="btn-brilho" id="btn-salvar-edit">Salvar</button>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="js/ui-alerts.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+
+</html>

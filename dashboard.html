@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raízes do Nordeste - Painel</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body>
+    <!-- Container principal -->
+    <div class="container-app">
+        <!-- Header -->
+        <header class="cabecalho-app">
+            <div class="info-usuario">
+                <h2>Olá, <span id="nome-usuario">Carregando...</span></h2>
+                <p>Seus Pontos: <strong id="pontos-usuario">...</strong> 🪙</p>
+                <div style="margin-top: 0.6rem;">
+                    <select id="seletor-unidade"
+                        style="background: rgba(255,255,255,0.1); color: var(--cor-realce); border: 1px solid var(--transparencia-borda); border-radius: 6px; padding: 0.3rem 0.5rem; outline: none; font-family: var(--fonte-corpo); font-size: 0.9rem; cursor: pointer;">
+                        <option value="centro" style="color: black;">📍 Unidade Centro</option>
+                        <option value="shopping" style="color: black;">📍 Unidade Shopping</option>
+                        <option value="litoral" style="color: black;">📍 Unidade Litoral</option>
+                    </select>
+                </div>
+            </div>
+            <img src="assets/img/logo_texto.svg" alt="Logo" class="logo-cabecalho">
+        </header>
+
+        <main class="conteudo-app">
+
+            <!-- Cardapio  -->
+            <section id="visao-cardapio" class="secao-visao active">
+                <h1 class="titulo-visao">Cardápio do Dia</h1>
+                <div id="container-cardapio">
+                    <!-- Preecher chamando JS -->
+                </div>
+            </section>
+
+            <!-- Carrinho-->
+            <section id="visao-carrinho" class="secao-visao">
+                <h1 class="titulo-visao">Seu Pedido</h1>
+
+                <div id="itens-carrinho">
+                    <!-- Lista de item -->
+                    <p style="color:var(--texto-suave);">Seu carrinho está vazio.</p>
+                </div>
+
+                <div class="painel-checkout">
+                    <!-- Integracao de Fidelidade (como puxar por usuario? verificar) -->
+                    <div class="caixa-fidelidade">
+                        <label class="check-fidelidade">
+                            <input type="checkbox" id="use-points">
+                            <span class="fidelity-text">Usar 100 pontos (Desconto de R$ 5,00)</span>
+                        </label>
+                    </div>
+
+                    <!-- Opcoes de compra -->
+                    <div class="caixa-retirada">
+                        <label for="metodo-retirada">Modo de Retirada:</label>
+                        <select id="metodo-retirada">
+                            <option value="balcao">Balcão</option>
+                            <option value="entrega">Entrega</option>
+                            <option value="pickup">Drive Thru</option>
+                        </select>
+                    </div>
+                    <div class="opcao-checkout" style="margin-bottom: 1.5rem;">
+                        <label for="seletor-cupom" class="rotulo-flutuante"
+                            style="position: static; font-weight: bold; margin-bottom: 0.5rem; display: block; transform: none; padding: 0; color: var(--texto-principal);">Aplicar
+                            Cupom</label>
+                        <select id="seletor-cupom" class="input-moderno"
+                            style="padding: 0.8rem; background: var(--fundo-app); border: 1px solid var(--transparencia-borda); width: 100%;">
+                            <option value="">Nenhum cupom selecionado</option>
+                        </select>
+                    </div>
+
+                    <!-- Resumo do carrinho -->
+                    <div class="totais">
+                        <p>Subtotal: R$ <span id="subtotal-carrinho">0.00</span></p>
+                        <h3>Total a Pagar: R$ <span id="total-carrinho">0.00</span></h3>
+                    </div>
+
+                    <button id="btn-pagar" class="btn-brilho" disabled>Confirmar e Pagar</button>
+                </div>
+            </section>
+
+            <!-- Endereco de Entrega -->
+            <section id="visao-endereco" class="secao-visao">
+                <div class="container-status" style="margin-top: 2rem;">
+                    <h2>Onde vamos entregar? 🛵</h2>
+                    <p style="margin-bottom: 2rem;">Preencha os dados para receber seu pedido quentinho.</p>
+
+                    <form id="form-endereco" style="text-align: left; max-width: 400px; margin: 0 auto;">
+                        <div class="container-input" style="margin-bottom: 1rem;">
+                            <input type="text" id="addr-street" class="input-moderno" placeholder=" " required>
+                            <label for="addr-street" class="rotulo-flutuante">Rua / Avenida</label>
+                        </div>
+                        <div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
+                            <div class="container-input" style="flex: 1;">
+                                <input type="tel" id="addr-number" class="input-moderno" placeholder=" "
+                                    inputmode="numeric" required>
+                                <label for="addr-number" class="rotulo-flutuante">Número</label>
+                            </div>
+                            <div class="container-input" style="flex: 2;">
+                                <input type="text" id="addr-complement" class="input-moderno" placeholder=" ">
+                                <label for="addr-complement" class="rotulo-flutuante">Complemento</label>
+                            </div>
+                        </div>
+                        <div class="container-input" style="margin-bottom: 2rem;">
+                            <input type="text" id="addr-neighborhood" class="input-moderno" placeholder=" " required>
+                            <label for="addr-neighborhood" class="rotulo-flutuante">Bairro</label>
+                        </div>
+
+                        <button type="submit" class="btn-brilho">Continuar para Pagamento</button>
+                        <button type="button" class="btn-brilho" id="btn-voltar-carrinho"
+                            style="background: transparent; color: var(--cor-realce); box-shadow: none; border: 1px solid var(--cor-realce); margin-top: 1rem;">Voltar
+                            ao Carrinho</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Pagamento -->
+            <section id="visao-pagamento" class="secao-visao">
+                <h1 class="titulo-visao">Pagamento</h1>
+                <p style="margin-bottom: 2rem; color: var(--texto-suave);">Como você gostaria de pagar?</p>
+                <div class="metodos-pagamento" style="display: flex; flex-direction: column; gap: 1rem;">
+                    <button type="button" class="btn-pagamento" onclick="processarPagamento()">
+                        <span class="icone-pag">💳</span>
+                        <div class="texto-pag">
+                            <strong>Cartão de Crédito</strong>
+                            <span>Pague pelo aplicativo</span>
+                        </div>
+                    </button>
+                    <button type="button" class="btn-pagamento" onclick="processarPagamento()">
+                        <span class="icone-pag">💳</span>
+                        <div class="texto-pag">
+                            <strong>Cartão de Débito</strong>
+                            <span>Pague pelo aplicativo</span>
+                        </div>
+                    </button>
+                    <button type="button" class="btn-pagamento" onclick="processarPagamento()">
+                        <span class="icone-pag">💠</span>
+                        <div class="texto-pag">
+                            <strong>PIX</strong>
+                            <span>Aprovação instantânea</span>
+                        </div>
+                    </button>
+                </div>
+                <button type="button" class="btn-brilho" id="btn-voltar-checkout"
+                    style="background: transparent; color: var(--cor-realce); box-shadow: none; border: 1px solid var(--cor-realce); margin-top: 2rem;">Voltar</button>
+            </section>
+
+            <!-- Status -->
+            <section id="visao-status" class="secao-visao">
+                <div class="container-status">
+                    <h2 style="margin-bottom: 0.5rem;">Seu pedido está a caminho!</h2>
+                    <p style="margin-bottom: 1.5rem;">Acompanhe o status em tempo real.</p>
+
+                    <ul class="linha-tempo-pedido">
+                        <li class="item-linha-tempo active" id="passo-1">
+                            <div class="icone-linha-tempo">📝</div>
+                            <div class="texto-linha-tempo">Recebido pela cozinha</div>
+                        </li>
+                        <li class="item-linha-tempo active current" id="passo-2">
+                            <div class="icone-linha-tempo">🔥</div>
+                            <div class="texto-linha-tempo">Em preparo</div>
+                        </li>
+                        <li class="item-linha-tempo" id="passo-3">
+                            <div class="icone-linha-tempo" id="icon-passo-3">🛵</div>
+                            <div class="texto-linha-tempo" id="texto-final-status">Avisaremos quando sair p/ entrega
+                            </div>
+                        </li>
+                    </ul>
+                    <button id="btn-voltar-inicio" class="btn-brilho"
+                        style="display: none; margin: 2rem auto 0 auto; width: 100%; max-width: 300px;">Fazer Novo
+                        Pedido</button>
+                </div>
+            </section>
+
+            <!-- historico-->
+            <section id="visao-perfil" class="secao-visao">
+                <h1 class="titulo-visao">Meu Perfil</h1>
+                <div id="container-perfil">
+                    <!--  -->
+                </div>
+            </section>
+
+        </main>
+
+        <!-- teste -->
+        <nav class="nav-inferior" id="nav-inferior">
+            <button class="btn-nav active" data-target="visao-cardapio">Cardápio</button>
+            <button class="btn-nav" data-target="visao-carrinho">
+                Carrinho <span id="badge-carrinho" class="badge">0</span>
+            </button>
+            <button class="btn-nav" data-target="visao-perfil">Perfil</button>
+        </nav>
+
+        <!-- Pagamento -->
+        <div id="sobreposicao-pagamento" class="sobreposicao-pagamento">
+            <div class="spinner-carregamento"></div>
+            <p>Aguardando pagamento externo...</p>
+        </div>
+    </div>
+
+    <script src="js/ui-alerts.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+
+</html>
